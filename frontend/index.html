@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Tarefas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Gerenciador de Tarefas</h1>
+        <p>Organize suas tarefas de forma eficiente.</p>
+    </header>
+
+    <main>
+
+        <!-- LOGIN -->
+        <section id="login-section">
+
+            <h2>Login</h2>
+
+            <form id="login-form">
+
+                <label for="username">Usuário:</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    required
+                >
+
+                <label for="password">Senha:</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                >
+
+                <button type="submit">Entrar</button>
+
+            </form>
+
+            <p id="login-message"></p>
+
+        </section>
+
+        <!-- GERENCIAMENTO DE TAREFAS -->
+        <section id="task-section" hidden>
+
+            <h2>Minhas Tarefas</h2>
+
+            <div class="task-actions">
+                <button id="add-task-button">
+                    Adicionar Tarefa
+                </button>
+            </div>
+
+            <button id="logout-button" type="button">Sair</button>
+
+            <!-- FORMULÁRIO DE NOVA TAREFA -->
+            <form id="task-form" hidden>
+
+                <input type="hidden" id="task-id">
+
+                <h2 id="task-form-title">Nova Tarefa</h2>
+
+                <label for="title">Título:</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    maxlength="150"
+                    required
+                >
+
+                <label for="description">Descrição:</label>
+                <textarea
+                    id="description"
+                    name="description"
+                ></textarea>
+
+                <label for="status">Status:</label>
+                <select id="status" name="status">
+
+                    <option value="pending">Pendente</option>
+                    <option value="in_progress">Em andamento</option>
+                    <option value="completed">Concluída</option>
+
+                </select>
+
+                <label for="priority">Prioridade:</label>
+                <select id="priority" name="priority">
+
+                    <option value="low">Baixa</option>
+                    <option value="medium" selected>Média</option>
+                    <option value="high">Alta</option>
+                    <option value="urgent">Urgente</option>
+
+                </select>
+
+                <label for="due_date">Data de vencimento:</label>
+                <input
+                    type="date"
+                    id="due_date"
+                    name="due_date"
+                >
+
+                <label for="category">Categoria:</label>
+                <select id="category" name="category" required>
+
+                    <option value="">
+                        Selecione uma categoria
+                    </option>
+
+                </select>
+                
+                <button type="submit" id="save-task-button">
+                    Salvar tarefa
+                </button>
+
+                <button type="reset">
+                    Limpar
+                </button>
+
+            </form>
+
+            <div id="feedback-message" role="status" aria-live="polite" hidden></div>
+            
+            <div id="task-list">
+                <p>Faça login para carregar suas tarefas.</p>
+            </div>
+
+        </section>
+
+    </main>
+<script src="js/script.js"></script>
+</body>
+</html>
