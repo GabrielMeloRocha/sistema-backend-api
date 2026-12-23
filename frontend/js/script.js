@@ -37,7 +37,7 @@ const taskFormTitle = document.getElementById('task-form-title');
 const saveTaskButton = document.getElementById('save-task-button');
 
 // URL base da API
-const API_URL = 'http://127.0.0.1:8000/api';
+const API_URL = 'https://sistema-backend-api.onrender.com/api';
 
 // LOGIN
 loginForm.addEventListener('submit', async (event) => {
@@ -357,8 +357,8 @@ function editTask(task) {
 }
 
 logoutButton.addEventListener('click', () => {
-    sessionStorage.removeItem('access');
-    sessionStorage.removeItem('refresh');
+sessionStorage.removeItem('accessToken');
+sessionStorage.removeItem('refreshToken');
 
     taskSection.hidden = true;
     loginSection.hidden = false;
